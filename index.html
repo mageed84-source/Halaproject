@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تراثي | Torathy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --warm-white: #FFFDF9;
+      --jordan-red: #CE1126;
+      --jordan-green: #007A3D;
+      --jordan-black: #1A1A1A;
+      --gold: #C9A84C;
+      --gold-light: #F0D890;
+      --terracotta: #C45C35;
+      --sand: #E8D5B0;
+      --sand-dark: #D4B896;
+      --text-dark: #1C1410;
+      --text-mid: #5A4A3A;
+      --text-light: #9A8070;
+      --card-bg: #FFFDF9;
+      --border: rgba(180, 140, 100, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* TATREEZ SIDE BORDERS */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      width: 18px;
+      height: 100vh;
+      z-index: 999;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(180deg,
+          var(--jordan-red) 0px,
+          var(--jordan-red) 6px,
+          transparent 6px,
+          transparent 8px,
+          var(--jordan-green) 8px,
+          var(--jordan-green) 14px,
+          transparent 14px,
+          transparent 16px,
+          var(--jordan-black) 16px,
+          var(--jordan-black) 20px,
+          transparent 20px,
+          transparent 22px,
+          var(--gold) 22px,
+          var(--gold) 26px,
+          transparent 26px,
+          transparent 28px);
+    }
+
+    body::before {
+      left: 0;
+    }
+
+    body::after {
+      right: 0;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      z-index: 100;
+      background: rgba(26, 20, 14, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .nav-logo {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      flex-wrap: nowrap;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.4rem 0.6rem;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      background: linear-gradient(160deg, #1C1410 0%, #2D1F14 40%, #3D2B1A 70%, #1C1410 100%);
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(201, 168, 76, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(0, 122, 61, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(206, 17, 38, 0.1) 0%, transparent 50%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: repeating-conic-gradient(#C9A84C 0deg 15deg, transparent 15deg 45deg,
+          #C9A84C 45deg 60deg, transparent 60deg 90deg);
+      background-size: 40px 40px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      padding: 0.3rem 1.2rem;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    #hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(4rem, 12vw, 7rem);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 60px rgba(201, 168, 76, 0.3);
+    }
+
+    #hero .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    #hero .tagline {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--jordan-black);
+      border: none;
+      padding: 0.85rem 2rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.85rem 2rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201, 168, 76, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION COMMON */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      max-width: 100%;
+      background: var(--warm-white);
+    }
+
+    .section-full>.inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-dark {
+      background: var(--jordan-black);
+    }
+
+    .section-dark>.inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      font-weight: 700;
+      color: var(--jordan-red);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-dark .section-title {
+      color: var(--gold);
+    }
+
+    .section-dark .section-label {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .section-dark p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--jordan-red), var(--gold), var(--jordan-green));
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(100, 60, 20, 0.12);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-family: 'Amiri', serif;
+      color: var(--gold);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: rgba(201, 168, 76, 0.12);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.8rem;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-map {
+      background: rgba(0, 122, 61, 0.1);
+      color: var(--jordan-green);
+      border: 1px solid rgba(0, 122, 61, 0.3);
+    }
+
+    .btn-map:hover {
+      background: var(--jordan-green);
+      color: white;
+    }
+
+    .btn-ig {
+      background: rgba(206, 17, 38, 0.08);
+      color: var(--jordan-red);
+      border: 1px solid rgba(206, 17, 38, 0.25);
+    }
+
+    .btn-ig:hover {
+      background: var(--jordan-red);
+      color: white;
+    }
+
+    .btn-web {
+      background: rgba(201, 168, 76, 0.1);
+      color: #8B6A20;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+    }
+
+    .btn-web:hover {
+      background: var(--gold);
+      color: var(--jordan-black);
+    }
+
+    .btn-shop {
+      background: var(--jordan-black);
+      color: var(--gold);
+      border: 1px solid var(--jordan-black);
+    }
+
+    .btn-shop:hover {
+      background: var(--gold);
+      color: var(--jordan-black);
+    }
+
+    /* WHY SECTION */
+    .why-box {
+      background: var(--jordan-black);
+      border-radius: 8px;
+      padding: 3rem;
+      border-right: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-box::before {
+      content: '"';
+      font-family: 'Amiri', serif;
+      font-size: 12rem;
+      color: rgba(201, 168, 76, 0.07);
+      position: absolute;
+      top: -2rem;
+      left: 1rem;
+      line-height: 1;
+    }
+
+    .why-box p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 2;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* EXPLORE GRID */
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .explore-card {
+      background: var(--jordan-black);
+      border-radius: 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+      display: block;
+    }
+
+    .explore-card:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .explore-card:hover .explore-icon,
+    .explore-card:hover .explore-title {
+      color: var(--jordan-black);
+    }
+
+    .explore-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .explore-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      transition: color 0.25s;
+    }
+
+    /* RECIPES */
+    .recipe-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(100, 60, 20, 0.1);
+    }
+
+    .recipe-tag {
+      background: rgba(206, 17, 38, 0.08);
+      color: var(--jordan-red);
+    }
+
+    .ingredients-list {
+      list-style: none;
+      margin: 0.75rem 0;
+    }
+
+    .ingredients-list li {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      padding: 0.2rem 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .ingredients-list li::before {
+      content: '•';
+      color: var(--gold);
+    }
+
+    /* PRICES TABLE */
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 2rem;
+    }
+
+    .price-table th {
+      background: var(--gold);
+      color: var(--jordan-black);
+      padding: 0.9rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .price-table td {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: right;
+    }
+
+    .price-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .price-table tr:hover td {
+      background: rgba(201, 168, 76, 0.05);
+    }
+
+    /* CONTACT */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+      direction: rtl;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--jordan-black);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 3px solid;
+      border-image: linear-gradient(90deg, var(--jordan-red), var(--jordan-green), var(--jordan-black)) 1;
+    }
+
+    footer .footer-logo {
+      font-family: 'Amiri', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 1rem;
+    }
+
+    /* AGENCY CARDS */
+    .agency-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .agency-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(100, 60, 20, 0.1);
+    }
+
+    .agency-card h3 {
+      font-family: 'Amiri', serif;
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .agency-best {
+      display: inline-block;
+      background: rgba(0, 122, 61, 0.1);
+      color: var(--jordan-green);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.7rem;
+      border-radius: 3px;
+      margin-bottom: 0.8rem;
+    }
+
+    .agency-info {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+
+    .agency-info span {
+      display: block;
+    }
+
+    /* EMOJI PLACEHOLDERS */
+    .ep-petra {
+      background: linear-gradient(135deg, #D4B896, #C9956A);
+    }
+
+    .ep-rum {
+      background: linear-gradient(135deg, #E8A87C, #C07040);
+    }
+
+    .ep-dead {
+      background: linear-gradient(135deg, #B0C8E0, #6A9EBF);
+    }
+
+    .ep-jerash {
+      background: linear-gradient(135deg, #C8D4B0, #8EA870);
+    }
+
+    .ep-ajloun {
+      background: linear-gradient(135deg, #A8C890, #60A060);
+    }
+
+    .ep-downtown {
+      background: linear-gradient(135deg, #D0B888, #A88848);
+    }
+
+    .ep-rainbow {
+      background: linear-gradient(135deg, #E0C8B0, #C09870);
+    }
+
+    .ep-roman {
+      background: linear-gradient(135deg, #C8C0A8, #908060);
+    }
+
+    .ep-mansaf {
+      background: linear-gradient(135deg, #F0D890, #D4A840);
+    }
+
+    .ep-rashoof {
+      background: linear-gradient(135deg, #D4B080, #A07840);
+    }
+
+    .ep-makmura {
+      background: linear-gradient(135deg, #C8A880, #986040);
+    }
+
+    .ep-maqlouba {
+      background: linear-gradient(135deg, #D8B890, #B08050);
+    }
+
+    .ep-knafeh {
+      background: linear-gradient(135deg, #F0C880, #D09040);
+    }
+
+    .ep-falafel {
+      background: linear-gradient(135deg, #D8C898, #A89060);
+    }
+
+    .ep-thob {
+      background: linear-gradient(135deg, #1C1C3C, #2C2C5C);
+    }
+
+    .ep-shmagh {
+      background: linear-gradient(135deg, #C01020, #800010);
+    }
+
+    .ep-men {
+      background: linear-gradient(135deg, #3C3020, #1C1808);
+    }
+
+    .ep-tatreez {
+      background: linear-gradient(135deg, #D01030, #208030);
+    }
+
+    .ep-hashem {
+      background: linear-gradient(135deg, #F0E0B0, #D0B070);
+    }
+
+    .ep-hamada {
+      background: linear-gradient(135deg, #E8D0A0, #C09060);
+    }
+
+    .ep-da7berha {
+      background: linear-gradient(135deg, #D4B880, #A88040);
+    }
+
+    .ep-habiba {
+      background: linear-gradient(135deg, #F08040, #D06020);
+    }
+
+    .ep-sumac {
+      background: linear-gradient(135deg, #C8A8C0, #907080);
+    }
+
+    .ep-jobedu {
+      background: linear-gradient(135deg, #1A1A2A, #2A2A3A);
+    }
+
+    .ep-mlabbas {
+      background: linear-gradient(135deg, #2A2020, #3A3030);
+    }
+
+    .ep-jordan-river {
+      background: linear-gradient(135deg, #A0C8D0, #6090A0);
+    }
+
+    .ep-sep {
+      background: linear-gradient(135deg, #D0C0B0, #A09080);
+    }
+
+    .ep-fateh {
+      background: linear-gradient(135deg, #D8C090, #A09060);
+    }
+
+    .ep-mansaf-cup {
+      background: linear-gradient(135deg, #F0D880, #D0A840);
+    }
+
+    .ep-maamoul {
+      background: linear-gradient(135deg, #D0B890, #A08058);
+    }
+
+
+
+    /* LANGUAGE + AUDIO TOOLS */
+    .site-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-inline-start: 0.8rem;
+    }
+
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+
+
+      body {
+        top: 0 !important;
+      }
+
+      .song-btn:hover {
+        background: var(--gold);
+        color: var(--jordan-black);
+      }
+
+      @media (max-width: 768px) {
+        .site-tools {
+          display: none;
+        }
+
+        .song-btn {
+          left: 26px;
+          bottom: 78px;
+          padding: 0.65rem 0.85rem;
+          font-size: 0.75rem;
+        }
+      }
+
+      /* MOBILE NAV */
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 18px;
+        right: 18px;
+        background: rgba(26, 20, 14, 0.98);
+        z-index: 99;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--gold);
+      }
+
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .mobile-menu a {
+        display: block;
+        padding: 0.75rem 2rem;
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: color 0.2s;
+      }
+
+      .mobile-menu a:hover {
+        color: var(--gold);
+      }
+
+      /* CREATORS */
+      .creator-card {
+        background: var(--jordan-black);
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        transition: all 0.25s;
+      }
+
+      .creator-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-3px);
+      }
+
+      .creator-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin: 0 auto 1rem;
+      }
+
+      .creator-name {
+        font-family: 'Amiri', serif;
+        font-size: 1.2rem;
+        color: var(--gold);
+        margin-bottom: 0.3rem;
+      }
+
+      .creator-cat {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 2px;
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+      }
+
+      .creator-desc {
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+
+
+
+      /* FIXED IMAGE + RECIPE STYLES */
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 82px;
+      }
+
+      .place-img,
+      .food-img,
+      .clothing-img,
+      .card-photo {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        background: var(--sand);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .clothing-img {
+        height: 180px;
+      }
+
+      .image-fallback {
+        width: 100%;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+        background: linear-gradient(135deg, var(--sand), var(--gold-light));
+        color: var(--text-dark);
+        font-family: 'Amiri', serif;
+        font-size: 1.35rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .food-meta {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin: 0.7rem 0 1rem;
+      }
+
+      .food-meta span {
+        background: rgba(201, 168, 76, 0.12);
+        color: #7B5D19;
+        border: 1px solid rgba(201, 168, 76, 0.25);
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .recipe-open-btn {
+        background: var(--jordan-red);
+        color: white;
+        border: 1px solid var(--jordan-red);
+      }
+
+      .recipe-open-btn:hover {
+        background: #A70D1E;
+        color: white;
+      }
+
+      .recipe-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.62);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.2rem;
+      }
+
+      .recipe-modal.open {
+        display: flex;
+      }
+
+      .recipe-modal-card {
+        background: var(--warm-white);
+        color: var(--text-dark);
+        width: min(680px, 96vw);
+        max-height: 86vh;
+        overflow-y: auto;
+        border-radius: 14px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--gold);
+      }
+
+      .recipe-modal-header {
+        background: var(--jordan-black);
+        color: var(--gold);
+        padding: 1.2rem 1.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .recipe-modal-header h3 {
+        font-family: 'Amiri', serif;
+        font-size: 1.8rem;
+        margin: 0;
+      }
+
+      .recipe-close {
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.25rem;
+      }
+
+      .recipe-modal-body {
+        padding: 1.4rem;
+      }
+
+      .recipe-modal-body h4 {
+        color: var(--jordan-red);
+        margin: 1rem 0 0.5rem;
+        font-size: 1rem;
+      }
+
+      .recipe-modal-body ul,
+      .recipe-modal-body ol {
+        padding-right: 1.3rem;
+        line-height: 1.9;
+        color: var(--text-mid);
+      }
+
+      .recipe-modal-body p {
+        color: var(--text-mid);
+        line-height: 1.9;
+      }
+
+      .nav-links a.active,
+      .mobile-menu a.active {
+        color: var(--gold);
+      }
+
+      .order-btn {
+        background: var(--jordan-green);
+        color: white;
+        border: 1px solid var(--jordan-green);
+      }
+
+      .order-btn:hover {
+        background: #005E2F;
+        color: white;
+      }
+
+      .floating-cart {
+        position: fixed;
+        bottom: 24px;
+        left: 34px;
+        z-index: 1500;
+        border: 1px solid var(--gold);
+        background: var(--jordan-black);
+        color: var(--gold);
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        font-size: 1.25rem;
+      }
+
+      .floating-cart span {
+        position: absolute;
+        top: -6px;
+        right: -5px;
+        background: var(--jordan-red);
+        color: white;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        font-weight: 900;
+      }
+
+      .cart-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+        align-items: start;
+      }
+
+      .support-box,
+      .cart-box,
+      .checkout-box {
+        background: var(--warm-white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.4rem;
+        box-shadow: 0 12px 30px rgba(100, 60, 20, 0.06);
+      }
+
+      .support-box {
+        grid-column: span 2;
+        border-right: 4px solid var(--jordan-green);
+      }
+
+      .support-box h3,
+      .cart-box h3,
+      .checkout-box h3 {
+        font-family: 'Amiri', serif;
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .support-box p {
+        color: var(--text-mid);
+        line-height: 1.9;
+      }
+
+      .support-points {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      .support-points span {
+        background: rgba(0, 122, 61, 0.09);
+        color: var(--jordan-green);
+        border: 1px solid rgba(0, 122, 61, 0.18);
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .cart-title-row,
+      .cart-total-row,
+      .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+      }
+
+      .clear-cart-btn {
+        background: rgba(206, 17, 38, 0.08);
+        color: var(--jordan-red);
+        border: 1px solid rgba(206, 17, 38, 0.25);
+      }
+
+      .cart-items {
+        min-height: 100px;
+        margin: 1rem 0;
+      }
+
+      .empty-cart {
+        color: var(--text-light);
+        line-height: 1.8;
+        font-size: 0.9rem;
+      }
+
+      .cart-item {
+        border-bottom: 1px dashed var(--border);
+        padding: 0.75rem 0;
+      }
+
+      .cart-item-info strong {
+        display: block;
+        color: var(--text-dark);
+      }
+
+      .cart-item-info small {
+        color: var(--text-light);
+      }
+
+      .qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .qty-controls button {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        background: rgba(201, 168, 76, 0.08);
+        color: var(--text-dark);
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .cart-total-row {
+        border-top: 2px solid var(--border);
+        padding-top: 1rem;
+        font-size: 1.05rem;
+      }
+
+      .cart-total-row strong {
+        color: var(--jordan-red);
+      }
+
+      .payment-options {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .payment-options label {
+        flex: 1;
+        min-width: 130px;
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.75rem;
+        cursor: pointer;
+        color: var(--text-mid);
+        font-weight: 700;
+      }
+
+      .visa-fields {
+        display: none;
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .visa-fields.show {
+        display: block;
+      }
+
+      .visa-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+
+      .checkout-btn {
+        width: 100%;
+        margin-top: 0.3rem;
+      }
+
+      .checkout-note {
+        font-size: 0.76rem;
+        color: var(--text-light);
+        line-height: 1.7;
+        margin-top: 0.8rem;
+      }
+
+      .order-msg {
+        display: none;
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 10px;
+        background: rgba(0, 122, 61, 0.1);
+        color: var(--jordan-green);
+        font-weight: 700;
+        line-height: 1.8;
+      }
+
+      .order-msg.error {
+        background: rgba(206, 17, 38, 0.08);
+        color: var(--jordan-red);
+      }
+
+      @media (max-width: 768px) {
+        .cart-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .support-box {
+          grid-column: span 1;
+        }
+
+        .floating-cart {
+          left: 26px;
+          bottom: 18px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .cards-grid,
+        .cards-grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .explore-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .price-table {
+          font-size: 0.78rem;
+        }
+
+        .price-table th,
+        .price-table td {
+          padding: 0.6rem 0.8rem;
+        }
+
+        .why-box {
+          padding: 2rem;
+        }
+
+        .why-box p {
+          font-size: 0.95rem;
+        }
+      }
+
+      /* ABOUT TEAM IMAGE POLISH */
+      #about .about-team-image,
+      .about-team-image {
+        width: min(860px, 92%);
+        margin: 2.2rem auto 0;
+        text-align: center;
+        padding: 1rem;
+        border-radius: 26px;
+        background:
+          linear-gradient(var(--warm-white), var(--warm-white)) padding-box,
+          linear-gradient(135deg, rgba(201, 168, 76, 0.9), rgba(240, 216, 144, 0.7), rgba(232, 213, 176, 0.8)) border-box;
+        border: 2px solid transparent;
+        box-shadow: 0 18px 45px rgba(120, 82, 38, 0.14);
+      }
+
+      #about .about-team-image img,
+      .about-team-image img {
+        width: 100%;
+        max-width: 780px;
+        height: auto;
+        max-height: 430px;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        margin: 0 auto;
+        border-radius: 20px;
+        border: 1px solid rgba(201, 168, 76, 0.35);
+        box-shadow: 0 12px 30px rgba(120, 82, 38, 0.12);
+      }
+
+      #about .team-statement,
+      .team-statement {
+        margin: 1.4rem auto 0;
+        max-width: 780px;
+        font-family: 'Amiri', serif;
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+        font-weight: 700;
+        line-height: 1.45;
+        text-align: center;
+        color: #B88A2E;
+        letter-spacing: 0.3px;
+        text-shadow: 0 3px 14px rgba(201, 168, 76, 0.18);
+      }
+
+      #about .team-statement::after,
+      .team-statement::after {
+        content: '';
+        display: block;
+        width: 110px;
+        height: 3px;
+        margin: 1rem auto 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg,
+            rgba(206, 17, 38, 0.55),
+            rgba(201, 168, 76, 0.9),
+            rgba(0, 122, 61, 0.5));
+      }
+
+      @media (max-width: 768px) {
+
+        #about .about-team-image,
+        .about-team-image {
+          width: 95%;
+          padding: 0.7rem;
+          border-radius: 20px;
+        }
+
+        #about .about-team-image img,
+        .about-team-image img {
+          max-height: 300px;
+          border-radius: 16px;
+        }
+
+        #about .team-statement,
+        .team-statement {
+          font-size: clamp(1.6rem, 7vw, 2.35rem);
+        }
+      }
+
+      .site-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .lang-box {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--gold);
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      #languageSelect {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--gold);
+        border: 1px solid rgba(201, 168, 76, 0.45);
+        border-radius: 6px;
+        padding: 0.35rem 0.55rem;
+        font-family: 'Cairo', sans-serif;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      #languageSelect option {
+        color: #1A1A1A;
+        background: #FFFDF9;
+      }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="site-tools">
+      <div class="lang-box">
+        🌐
+        <select id="languageSelect" onchange="changeLanguage(this.value)">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+        </select>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" data-key="navHome">الرئيسية</a></li>
+      <li></li><a href="#places" data-key="navPlaces">الأماكن</a></li>
+      <li><a href="#restaurants" data-key="navRestaurants">مطاعم</a></li>
+      <li><a href="#food" data-key="navFood">الأكلات</a></li>
+      <li><a href="#cart-section" data-key="navCart">السلة</a></li>
+      <li><a href="#fashion" data-key="navFashion">الأزياء</a></li>
+      <li><a href="#recipes" data-key="navRecipes">وصفات</a></li>
+      <li></li><a href="#explore" data-key="navExplore">استكشف</a></li>
+      <li><a href="#shopping" data-key="navShopping">تسوّق</a></li>
+      <li><a href="#tourism" data-key="navTourism">سياحة</a></li>
+      <li><a href="#about" data-key="navAbout">عن تراثي</a></li>
+      <li><a href="#contact" data-key="navContact">تواصل</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero" onclick="closeMenu()">الرئيسية</a>
+    <a href="#places" onclick="closeMenu()">الأماكن</a>
+    <a href="#restaurants" onclick="closeMenu()">مطاعم</a>
+    <a href="#food" onclick="closeMenu()">الأكلات</a>
+    <a href="#cart-section" onclick="closeMenu()">السلة</a>
+    <a href="#" onclick="closeMenu(); openTranslateHint(event)">ترجمة الموقع</a>
+    <a href="#fashion" onclick="closeMenu()">الأزياء</a>
+    <a href="#recipes" onclick="closeMenu()">وصفات مودرن</a>
+    <a href="#explore" onclick="closeMenu()">استكشف</a>
+    <a href="#shopping" onclick="closeMenu()">تسوّق</a>
+    <a href="#tourism" onclick="closeMenu()">وكالات سياحية</a>
+    <a href="#about" onclick="closeMenu()">عن تراثي</a>
+    <a href="#contact" onclick="closeMenu()">تواصل</a>
+  </div>
+
+  <button class="floating-cart" onclick="scrollToSection('cart-section')" aria-label="فتح السلة"
+    data-key="floatingCartBtn">🛒 <span id="cartCount">0</span></button>
+  <audio id="jordanSong" src="audio/fairuz-ordan-ard-al-azm.mp3" preload="auto" autoplay loop playsinline></audio>
+  <button id="songBtn" class="song-btn" onclick="toggleSong()" data-key="playSongBtn">تشغيل الأغنية ♫</button>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-key="heroBadge">JORDAN · الأردن · ١٩٤٦</div>
+      <h1 data-key="siteTitle">تراثي</h1>
+      <p class="subtitle" data-key="heroSubtitle">
+        منصة عصرية لاكتشاف التراث الأردني بطريقة حديثة، تجمع بين الأماكن، الأكلات， الأزياء، الوصفات، والتسوق، في مكان
+        واحد.
+      </p>
+      <p class="tagline" data-key="heroTagline">نحافظ على أصالة التراث الأردني ونقدّمه للعالم بأسلوب مودرن، سهل، وممتع.
+      </p>
+      <div class="hero-buttons">
+        <a href="#explore" class="btn-primary" data-key="exploreBtn">استكشف التراث</a>
+        <a href="#places" class="btn-outline" data-key="placesBtn">ابدأ الرحلة</a>
+        <a href="#shopping" class="btn-outline" data-key="shoppingBtn">تسوّق من الأردن</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="section-full" id="why" style="background: var(--cream);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" data-key="whyLabel">السبب</span>
+        <h2 class="section-title" data-key="whyTitle">لماذا اخترنا هذا الموضوع؟</h2>
+        <p data-key="whyText">مشروعنا هو منصة عصرية تهدف إلى إحياء التراث الأردني بأسلوب جديد، جميل، وقريب من الجيل
+          الجديد. يجمع المشروع بين الأصالة والحداثة من خلال عرض الأكلات الشعبية، الأماكن التراثية، الأزياء الأردنية،
+          الحرف اليدوية، والقصص الثقافية بطريقة ممتعة وسهلة التصفح. اخترنا هذا الموضوع لأن التراث الأردني ليس مجرد ماضٍ
+          قديم، بل هو هوية، جمال، وذاكرة نعتز بها. لذلك أردنا تقديمه بروح شبابية، بتصميم فني جذاب وصور تعبّر عن دفء
+          الأردن وتاريخه، ليشعر الزائر أن التراث ما زال حيًّا ويمكن أن يكون جزءًا من حياتنا اليوم</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLACES -->
+  <div class="section-full" id="places" style="background: var(--warm-white);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" data-key="placesLabel">السياحة</span>
+        <h2 class="section-title" data-key="placesTitle">الأماكن التراثية</h2>
+        <div class="divider"></div>
+        <p class="section-desc" data-key="placesDesc">اكتشف أجمل الأماكن التراثية والتاريخية في المملكة الأردنية
+          الهاشمية</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <img
+            src="images/img_1_11b5f2ba.jpg"
+            alt="البتراء" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">تراث عالمي</span>
+            <h3 class="card-title">البتراء</h3>
+            <p class="card-desc">مدينة الأنباط المحفورة في الصخر الوردي، إحدى عجائب الدنيا السبع الجديدة وأيقونة الأردن
+              الخالدة.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Petra+Jordan" target="_blank" class="btn-sm btn-map"
+                data-key="mapBtn">📍 الخريطة</a>
+              <a href="https://www.visitpetra.jo" target="_blank" class="btn-sm btn-web" data-key="websiteBtn">الموقع
+                الرسمي</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_2_344760d8.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="وادي رم" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">طبيعة</span>
+            <h3 class="card-title">وادي رم</h3>
+            <p class="card-desc">وادي القمر، صحراء الرمال الحمراء والجبال الشامخة التي طالما أبهرت المستكشفين والسياح من
+              كل العالم.</p>
+            <div class="card-buttons"><a href="https://maps.google.com/?q=Wadi+Rum+Jordan" target="_blank"
+                class="btn-sm btn-map">📍 الخريطة</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_3_f61b0aa9.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="البحر الميت" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">طبيعة فريدة</span>
+            <h3 class="card-title">البحر الميت</h3>
+            <p class="card-desc">أخفض نقطة على سطح الأرض، بمياهه الملحية العلاجية وطميه الشهير للعناية بالبشرة.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Dead+Sea+Jordan" target="_blank" class="btn-sm btn-map">📍 الخريطة</a>
+              <a href="https://www.visitjordan.com" target="_blank" class="btn-sm btn-web">اكتشف</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_4_be88ec6a.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="جرش" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">تاريخ روماني</span>
+            <h3 class="card-title">جرش</h3>
+            <p class="card-desc">من أفضل المدن الرومانية المحفوظة في العالم، تحكي قصص الحضارات عبر أعمدتها الشاهقة
+              وساحاتها الرومانية.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Jerash+Jordan" target="_blank" class="btn-sm btn-map">📍 الخريطة</a>
+              <a href="https://www.visitjordan.com" target="_blank" class="btn-sm btn-web">اكتشف</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_5_b41f1ed9.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="عجلون" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">قلعة تاريخية</span>
+            <h3 class="card-title">عجلون</h3>
+            <p class="card-desc">قلعة عجلون الإسلامية المشيدة على قمة التلال الخضراء، شاهدة على عظمة الحضارة الإسلامية.
+            </p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Ajloun+Castle+Jordan" target="_blank" class="btn-sm btn-map">📍
+                الخريطة</a>
+              <a href="https://www.visitjordan.com" target="_blank" class="btn-sm btn-web">اكتشف</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_6_e6287883.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="وسط البلد" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">الحياة العصرية</span>
+            <h3 class="card-title">وسط البلد</h3>
+            <p class="card-desc">قلب عمان النابض بالحياة، حيث تلتقي الأسواق الشعبية، المطاعم الأصيلة، والمدرج الروماني
+              الشامخ.</p>
+            <div class="card-buttons"><a href="https://maps.google.com/?q=Downtown+Amman+Jordan" target="_blank"
+                class="btn-sm btn-map">📍 الخريطة</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_7_0c1d70a9.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="متحف آرمات عمان" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">ذاكرة عمان</span>
+            <h3 class="card-title">متحف آرمات عمان</h3>
+            <p class="card-desc">متحف فني يوثّق ذاكرة عمان الإعلانية واللافتات القديمة، ويحوّل الآرمات إلى تجربة بصرية
+              مليئة بالحنين والهوية.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Amman+Sign+Museum+King+Hussein+Street+Amman" target="_blank"
+                class="btn-sm btn-map">📍 الخريطة</a>
+              <a href="https://www.facebook.com/oldsignsofamman/" target="_blank" class="btn-sm btn-web">الموقع</a>
+              <a href="https://www.instagram.com/ammansignsmuseum/" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_8_e6287883.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="مدينة السلط القديمة" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">تراث عالمي</span>
+            <h3 class="card-title">مدينة السلط القديمة</h3>
+            <p class="card-desc">مدينة تاريخية على تلال البلقاء، مشهورة ببيوتها الصفراء وروح الضيافة والتسامح، ومدرجة
+              على قائمة التراث العالمي لليونسكو.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=As-Salt+Old+City+Jordan" target="_blank" class="btn-sm btn-map">📍
+                الخريطة</a>
+              <a href="https://international.visitjordan.com/wheretogo/as-salt/" target="_blank"
+                class="btn-sm btn-web">الموقع</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_9_c131f210.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+            alt="المدرج الروماني" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">أثر روماني</span>
+            <h3 class="card-title">المدرج الروماني</h3>
+            <p class="card-desc">مدرج روماني محفوظ يعود للقرن الثاني الميلادي، يقع في قلب عمان ويستوعب أكثر من ٦٠٠٠
+              مشاهد.</p>
+            <div class="card-buttons"><a href="https://maps.google.com/?q=Roman+Theatre+Amman+Jordan" target="_blank"
+                class="btn-sm btn-map">📍 الخريطة</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESTAURANTS -->
+  <div class="section-full" id="restaurants" style="background: var(--cream);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" data-key="restaurantsLabel">أكلات</span>
+        <h2 class="section-title" data-key="restaurantsTitle">أشهر المطاعم الأردنية</h2>
+        <div class="divider"></div>
+        <p class="section-desc" data-key="restaurantsDesc">اكتشف أيقونات الطعام الأردني الأصيل وتجارب الأكل التي لا
+          تُنسى</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <img
+            src="images/img_10_bb98aa0a.png"
+            alt="مطعم هاشم" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">أيقونة شعبية</span>
+            <h3 class="card-title">مطعم هاشم</h3>
+            <p class="card-desc">أشهر مطعم شعبي في عمان، يقدم الفول والفلافل والحمص والشاي في أجواء تقليدية حقيقية تعود
+              لعقود من الزمن.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Hashem+Restaurant+Amman" target="_blank" class="btn-sm btn-map">📍
+                الخريطة</a>
+              <a href="https://www.facebook.com/Hashem.Rest.Jo/" target="_blank" class="btn-sm btn-ig">فيسبوك</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_11_cb90757b.png"
+            alt="مطعم حمادة" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">مشهور</span>
+            <h3 class="card-title">مطعم حمادة</h3>
+            <p class="card-desc">مشهور بالفول والفلافل والحمص والشاي بنكهات أردنية أصيلة، وجهة محبوبة لدى العائلات
+              والشباب على حد سواء.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Hamada+Restaurant+Jordan" target="_blank" class="btn-sm btn-map">📍
+                الخريطة</a>
+              <a href="https://www.instagram.com/hamadarestaurants" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_12_ef23bd7d.jpg"
+            alt="مطعم دحبرها" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">منسف</span>
+            <h3 class="card-title">دحبرها</h3>
+            <p class="card-desc">وجهتك الأولى للمنسف الأردني الأصيل، يقدم أطباق المطبخ الأردني التقليدي بنكهات تجعلك
+              تعود مرات ومرات.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Da7berha+Restaurant+Jordan" target="_blank" class="btn-sm btn-map">📍
+                الخريطة</a>
+              <a href="https://www.instagram.com/da7berha" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_13_beca3d76.jpg"
+            alt="هريسة علي المعاني" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">حلويات معانية</span>
+            <h3 class="card-title">هريسة علي المعاني</h3>
+            <p class="card-desc">هريسة معانية أصيلة بطعم بيتي غني، مشروع محلي يقدّم حلوى تراثية يومية بروح معان ونكهة
+              السمن البلدي.</p>
+            <div class="card-buttons">
+              <a href="https://maps.app.goo.gl/CEvgci51g7aaJGCd7" target="_blank" class="btn-sm btn-map">📍 الخريطة</a>
+              <a href="https://www.instagram.com/maani.harissa/" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+              <a href="https://www.facebook.com/61575311697222/" target="_blank" class="btn-sm btn-web">فيسبوك</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_14_738719ab.jpg"
+            alt="جمعية سيدات عراق الأمير" class="place-img">
+          <div class="card-body">
+            <span class="card-tag">مشروع مجتمعي</span>
+            <h3 class="card-title">جمعية سيدات عراق الأمير</h3>
+            <p class="card-desc">تعاونية نسائية تدعم سيدات المجتمع المحلي من خلال الحرف اليدوية، الطعام، التجارب
+              التراثية، والمنتجات المصنوعة بحب.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Iraq+Al-Amir+Women+Cooperative+Society+Jordan" target="_blank"
+                class="btn-sm btn-map">📍 الخريطة</a>
+              <a href="https://www.instagram.com/iraqalamircoop/" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+              <a href="https://iraqalamir.org/" target="_blank" class="btn-sm btn-web">الموقع</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOD -->
+  <div class="section-full" id="food" style="background: var(--warm-white);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" data-key="foodLabel">أكلات تقليدية</span>
+        <h2 class="section-title" data-key="foodTitle">الأكلات الأردنية</h2>
+        <div class="divider"></div>
+        <p class="section-desc" data-key="foodDesc">نكهات الجدة والذاكرة، أطباق تراثية تحكي قصة الأردن</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <img
+            src="images/img_15_97e9b82b.jpg"
+            alt="المنسف" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">طبق وطني</span>
+            <h3 class="card-title">المنسف</h3>
+            <p class="card-desc">ملك المائدة الأردنية، أرز وخروف طُهي بمرق الجميد اللبنية المجففة، يُقدم في المناسبات
+              والأفراح والأعياد.</p>
+            <div class="food-meta"><span>⏱️ ساعتان ونصف</span><span>⭐ صعب</span></div>
+            <div class="card-buttons"><button class="btn-sm recipe-open-btn" data-recipe="mansaf">عرض
+                الوصفة</button><button class="btn-sm order-btn" data-dish="mansaf">اطلب هذه الأكلة الآن</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_16_01723fdb.webp"
+            alt="الرشوف" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">تراث شتوي</span>
+            <h3 class="card-title">الرشوف</h3>
+            <p class="card-desc">حساء العدس والحبوب الدافئ المطبوخ مع الجميد والبهارات، وجبة الفلاحين الأردنيين في
+              الشتاء القارس.</p>
+            <div class="food-meta"><span>⏱️ ساعة وربع</span><span>⭐ متوسط</span></div>
+            <div class="card-buttons"><button class="btn-sm recipe-open-btn" data-recipe="rashoof">عرض
+                الوصفة</button><button class="btn-sm order-btn" data-dish="rashoof">اطلب هذه الأكلة الآن</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_17_912e0ce4.webp"
+            alt="المكمورة" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">أكلة تراثية</span>
+            <h3 class="card-title">المكمورة</h3>
+            <p class="card-desc">طبق اللحم أو الدجاج والبصل المطهي ببطء بين طبقات العجين حتى يتكمر ويتجانس بطعم غني.</p>
+            <div class="food-meta"><span>⏱️ ٣ ساعات</span><span>⭐ صعب</span></div>
+            <div class="card-buttons"><button class="btn-sm recipe-open-btn" data-recipe="makmoura">عرض
+                الوصفة</button><button class="btn-sm order-btn" data-dish="makmoura">اطلب هذه الأكلة الآن</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_18_74f4390e.png"
+            alt="المجللة" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">أكلة شعبية</span>
+            <h3 class="card-title">المجللة</h3>
+            <p class="card-desc">طبق أردني دافئ يُحضّر من الخبز أو الشراك مع اللبن المطبوخ أو الجميد والسمن البلدي،
+              ويُقدّم بروح البيت واللمة.</p>
+            <div class="food-meta"><span>⏱️ ساعة</span><span>⭐ متوسط</span></div>
+            <div class="card-buttons"><button class="btn-sm recipe-open-btn" data-recipe="majallaleh">عرض
+                الوصفة</button><button class="btn-sm order-btn" data-dish="majallaleh">اطلب هذه الأكلة الآن</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_19_c94fc8d3.jpg"
+            alt="الهيطلية" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">حلوى باردة</span>
+            <h3 class="card-title">الهيطلية</h3>
+            <p class="card-desc">حلوى تراثية ناعمة وباردة تُحضّر بالحليب والنشا وتُقدّم مع القطر أو البوظة، بطعم خفيف
+              ومنعش.</p>
+            <div class="food-meta"><span>⏱️ ٣٥ دقيقة + تبريد</span><span>⭐ سهل</span></div>
+            <div class="card-buttons"><button class="btn-sm recipe-open-btn" data-recipe="haytali">عرض
+                الوصفة</button><button class="btn-sm order-btn" data-dish="haytali">اطلب هذه الأكلة الآن</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_20_d03fc058.jpg"
+            alt="الهريسة المعانية" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">حلويات معانية</span>
+            <h3 class="card-title">الهريسة المعانية</h3>
+            <p class="card-desc">حلوى أردنية جنوبية غنية بالسميد والسمن البلدي والقطر، تُخبز حتى تصبح ذهبية وتُقدّم مع
+              القهوة العربية.</p>
+            <div class="food-meta"><span>⏱️ ساعة وربع</span><span>⭐ متوسط</span></div>
+            <div class="card-buttons"><button class="btn-sm recipe-open-btn" data-recipe="maaniHarissa">عرض
+                الوصفة</button><button class="btn-sm order-btn" data-dish="maaniHarissa">اطلب هذه الأكلة الآن</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <img
+            src="images/img_21_1d65781a.png"
+            alt="حمص وفلافل وفول" class="food-img">
+          <div class="card-body">
+            <span class="card-tag">الإفطار الأردني</span>
+            <h3 class="card-title">حمص وفلافل وفول</h3>
+            <p class="card-desc">ثالوث الإفطار الأردني الشعبي، يُقدم في كل بيت وكل مقهى شعبي مع الزيت والليمون والخبز
+              الطازج.</p>
+            <div class="food-meta"><span>⏱️ ساعة</span><span>⭐ سهل</span></div>
+            <div class="card-buttons"><button class="btn-sm order-btn" data-dish="hummus">اطلب هذه الأكلة الآن</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CART / ORDER SECTION -->
+  <div class="section-full" id="cart-section" style="background:var(--cream);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label">طلبات منزلية</span>
+        <h2 class="section-title">سلة الأكلات الأردنية</h2>
+        <div class="divider"></div>
+        <p class="section-desc">اطلب أكلات أردنية بيتية، وساهم بدعم سيدات المجتمع المحلي والمشاريع الصغيرة بطريقة عصرية
+          وسهلة.</p>
+      </div>
+
+      <div class="cart-layout">
+        <div class="support-box">
+          <h3>ليش نطلب من تراثي؟</h3>
+          <p>كل طلب بيساعد على دعم مطابخ منزلية ومواهب محلية، وبيوصل للناس أكل أردني أصيل بطعم البيت.</p>
+          <div class="support-points">
+            <span>🤝 دعم محلي</span>
+            <span>🍽️ أكل بيتي</span>
+            <span>🌿 نكهة أردنية</span>
+          </div>
+        </div>
+
+        <div class="cart-box">
+          <div class="cart-title-row">
+            <h3>السلة</h3>
+            <button class="btn-sm clear-cart-btn" onclick="clearCart()">تفريغ السلة</button>
+          </div>
+          <div id="cartItems" class="cart-items">
+            <p class="empty-cart">السلة فارغة حاليًا. اضغطي على زر “اطلب هذه الأكلة الآن” من قسم الأكلات.</p>
+          </div>
+          <div class="cart-total-row">
+            <span>المجموع</span>
+            <strong id="cartTotal">0.00 JOD</strong>
+          </div>
+        </div>
+
+        <div class="checkout-box">
+          <h3>إتمام الطلب</h3>
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك...">
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="customerPhone" placeholder="07XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>العنوان</label>
+            <input type="text" id="customerAddress" placeholder="المنطقة / الشارع / أقرب علامة">
+          </div>
+          <div class="form-group">
+            <label>طريقة الدفع</label>
+            <div class="payment-options">
+              <label><input type="radio" name="payment" value="cash" checked> عند الاستلام</label>
+              <label><input type="radio" name="payment" value="visa"> فيزا</label>
+            </div>
+          </div>
+          <div class="visa-fields" id="visaFields">
+            <div class="form-group">
+              <label>رقم البطاقة</label>
+              <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+            </div>
+            <div class="visa-row">
+              <div class="form-group">
+                <label>تاريخ الانتهاء</label>
+                <input type="text" placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" placeholder="123" maxlength="3">
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary checkout-btn" onclick="checkoutOrder()">تأكيد الطلب</button>
+          <p class="checkout-note">ملاحظة: الدفع بالفيزا هنا شكل تجريبي للعرض المدرسي، وليس دفعًا حقيقيًا.</p>
+          <div id="orderMsg" class="order-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FASHION -->
+  <div class="section-full section-dark" id="fashion">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" style="color:rgba(201,168,76,0.6)" data-key="fashionLabel">الأزياء</span>
+        <h2 class="section-title" data-key="fashionTitle">الأزياء التراثية الأردنية</h2>
+        <div class="divider"></div>
+        <p class="section-desc" style="color:rgba(255,255,255,0.6)">ملابس تحكي هوية الأردن العريقة وتُعبر عن جمال
+          الموروث الثقافي</p>
+        <p class="section-desc" style="color:rgba(255,255,255,0.6)" data-key="fashionDesc">ملابس تحكي هوية الأردن
+          العريقة وتُعبر عن جمال الموروث الثقافي</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card" style="background:#1E1A14; border-color:rgba(201,168,76,0.2);">
+          <img
+            src="images/img_22_813492a6.jpg"
+            alt="الثوب الأردني" class="clothing-img">
+          <div class="card-body">
+            <span class="card-tag">زي نسائي</span>
+
+            <h3 class="card-title" style="color:var(--gold)">الثوب الأردني</h3>
+            <p class="card-desc" style="color:rgba(255,255,255,0.7)">الثوب المُطرز يدوياً بخيوط ملونة تعكس هوية كل منطقة
+              أردنية، كل ثوب حكاية وهوية وفن.</p>
+          </div>
+        </div>
+        <div class="card" style="background:#1E1A14; border-color:rgba(201,168,76,0.2);">
+          <img
+            src="images/img_23_c05ce8e2.jpg"
+            alt="الشماغ" class="fashion-img">
+          <div class="card-body">
+            <span class="card-tag">زي رجالي</span>
+            <h3 class="card-title" style="color:var(--gold)">الشماغ</h3>
+            <p class="card-desc" style="color:rgba(255,255,255,0.7)">الغطاء الرأسي الأردني التقليدي الأحمر والأبيض، رمز
+              الكرم والرجولة والانتماء للأرض الأردنية.</p>
+          </div>
+        </div>
+        <div class="card" style="background:#1E1A14; border-color:rgba(201,168,76,0.2);">
+          <img
+            src="images/img_24_0bef47d6.jpg"
+            alt="اللباس التراثي للرجال" class="fashion-img">
+          <div class="card-body">
+            <span class="card-tag">تراث رجالي</span>
+            <h3 class="card-title" style="color:var(--gold)">اللباس التراثي للرجال</h3>
+            <p class="card-desc" style="color:rgba(255,255,255,0.7)">الدشداشة والعباءة والعقال، ملابس تُعبر عن وقار
+              الرجل الأردني وتحمل رمزية الهوية البدوية والقبلية.</p>
+          </div>
+        </div>
+        <div class="card" style="background:#1E1A14; border-color:rgba(201,168,76,0.2);">
+          <img
+            src="images/img_25_344760d8.jpg"
+            alt="التطريز الأردني" class="fashion-img">
+          <div class="card-body">
+            <span class="card-tag">فن وحرفة</span>
+            <h3 class="card-title" style="color:var(--gold)">التطريز الأردني</h3>
+            <p class="card-desc" style="color:rgba(255,255,255,0.7)">فن التطريز اليدوي على الملابس، كل خيط يحكي قصة، كل
+              نقشة تُعبر عن جمال المرأة الأردنية وإبداعها الفطري.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECIPES -->
+  <div class="section-full" id="recipes" style="background:var(--cream);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" data-key="recipesLabel">مودرن</span>
+        <h2 class="section-title" data-key="recipesTitle">وصفات مودرن</h2>
+        <div class="divider"></div>
+        <p class="section-desc" data-key="recipesDesc">نكهات أردنية شامية بأسلوب عصري إبداعي يحافظ على الأصالة ويضيف
+          لمسة الحداثة</p>
+      </div>
+      <div class="cards-grid-3">
+        <div class="recipe-card">
+          <div class="card-img ep-fateh" style="height:400px;">
+            <img
+              src="images/img_26_a497b4e3.png">
+          </div>
+          <div class="card-body">
+            <span class="card-tag recipe-tag">ابتكار أردني</span>
+            <h3 class="card-title">فلافل ناتشوز</h3>
+            <p class="card-desc">فكرة مودرن تجمع بين روح الناتشوز المكسيكي ونكهة الفلافل الأردنية؛ عجينة فلافل تُشكّل
+              مثلثات مقرمشة وتُقدّم مع صوصات وخضار طازجة.</p>
+            <ul class="ingredients-list">
+              <li>عجينة فلافل مشكلة مثلثات ناتشوز ومقلية أو مخبوزة</li>
+              <li>صوص طحينية: طحينية، ليمون، لبن، ورشة ملح</li>
+              <li>صوص دبس رمان وصوص شطة حسب الرغبة</li>
+              <li>خس شرائح رفيعة، بندورة وخيار مكعبات صغيرة</li>
+              <li>بطاطا مقطعة مكعبات ومقلية أو مشوية</li>
+            </ul>
+            <p style="font-size:0.82rem; color:var(--text-light); line-height:1.7;">تُرتّب مثلثات الفلافل في علبة صغيرة
+              أو صحن، ثم تُضاف الخضار والبطاطا، وتُقدّم الصوصات فوقها أو بجانبها حسب الرغبة.</p>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="card-img ep-mansaf-cup" style="height:500px;">
+            <img
+              src="images/img_27_70295d13.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E">
+          </div>
+          <div class="card-body">
+            <span class="card-tag recipe-tag">ابتكار أردني</span>
+            <h3 class="card-title">منسف بالكاسة</h3>
+            <p class="card-desc">تقديم عصري للمنسف الأردني الأصيل في كاسات فردية بطبقات من الأرز والجميد واللحم
+              والمكسرات.</p>
+            <ul class="ingredients-list">
+              <li>أرز بسمتي</li>
+              <li>مرق الجميد</li>
+              <li>لحم أو دجاج مطهي</li>
+              <li>لوز وصنوبر محمص</li>
+              <li>بقدونس للتزيين</li>
+            </ul>
+            <p style="font-size:0.82rem; color:var(--text-light); line-height:1.7;">طبقات في الكاسة: أرز، لحم، مرق جميد
+              دافئ، ثم تزيّن بالمكسرات والبقدونس. تُقدم فورياً.</p>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="card-img ep-maamoul" style="height:400px;">
+            <img
+              src="images/img_28_0a1e05bf.png"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E">
+          </div>
+          <div class="card-body">
+            <span class="card-tag recipe-tag">حلى مبتكر</span>
+            <h3 class="card-title">معمول تشيزكيك</h3>
+            <p class="card-desc">دمج سحري بين نكهة المعمول التقليدية والكريمة الناعمة لتشيزكيك يذوب في الفم بعطر الورد
+              والهيل.</p>
+            <ul class="ingredients-list">
+              <li>قاعدة بسكويت معمول</li>
+              <li>جبن كريمي</li>
+              <li>سكر وكريمة</li>
+              <li>ماء الورد والهيل</li>
+              <li>تمر أو مكسرات للتزيين</li>
+            </ul>
+            <p style="font-size:0.82rem; color:var(--text-light); line-height:1.7;">اصنع القاعدة من بسكويت المعمول
+              المطحون، أضف خليط الجبن الكريمي بنكهة الورد، وبرّد ليلة كاملة.</p>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <div class="card-img ep-mansaf-cup" style="height:500px;">
+            <img
+              src="images/img_29_4b16b43f.png"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E">
+          </div>
+          <div class="card-body">
+            <span class="card-tag recipe-tag">مشروب مودرن</span>
+            <h3 class="card-title">هيل لاتيه</h3>
+            <p class="card-desc">مشروب بارد بنكهة عربية عصرية يجمع القهوة العربية مع الحليب والكراميل والثلج، ويُزيّن
+              بالكريمة المخفوقة ورشة بهارات القهوة.</p>
+            <ul class="ingredients-list">
+              <li>قهوة عربية مركزة وباردة</li>
+              <li>ثلج وحليب بارد</li>
+              <li>صوص كراميل</li>
+              <li>Whipped cream للتزيين</li>
+              <li>رشة هيل أو بهارات القهوة على الوجه</li>
+            </ul>
+            <p style="font-size:0.82rem; color:var(--text-light); line-height:1.7;">ضعي الثلج في الكاسة، أضيفي القهوة
+              العربية والحليب والكراميل، ثم زيّني بالكريمة المخفوقة ورشة هيل أو بهارات القهوة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLORE -->
+  <div class="section-full section-dark" id="explore">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" style="color:rgba(201,168,76,0.6)">اكتشف</span>
+        <h2 class="section-title">استكشف تراثي</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="explore-grid">
+        <a href="#places" class="explore-card">
+          <span class="explore-icon">🏛️</span>
+          <span class="explore-title">أماكن تراثية</span>
+        </a>
+        <a href="#food" class="explore-card">
+          <span class="explore-icon">🍚</span>
+          <span class="explore-title">أكلات أردنية</span>
+        </a>
+        <a href="#fashion" class="explore-card">
+          <span class="explore-icon">👗</span>
+          <span class="explore-title">أزياء تقليدية</span>
+        </a>
+        <a href="#recipes" class="explore-card">
+          <span class="explore-icon">👨‍🍳</span>
+          <span class="explore-title">وصفات مودرن</span>
+        </a>
+        <a href="#shopping" class="explore-card">
+          <span class="explore-icon">🛍️</span>
+          <span class="explore-title">تسوّق من الأردن</span>
+        </a>
+        <a href="#tourism" class="explore-card">
+          <span class="explore-icon">✈️</span>
+          <span class="explore-title">وكالات سياحية</span>
+        </a>
+        <a href="#restaurants" class="explore-card">
+          <span class="explore-icon">🍴</span>
+          <span class="explore-title">مطاعم شعبية</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING -->
+  <div class="section-full" id="shopping" style="background:var(--warm-white);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label">ماركات أردنية</span>
+        <h2 class="section-title">تسوّق من الأردن</h2>
+        <div class="divider"></div>
+        <p class="section-desc">ماركات وبراندات أردنية تعكس الهوية وتحمل روح التراث في قالب عصري</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-img ep-jobedu" style="font-size:2rem; color:#FFD700;">JOBEDU</div>
+          <div class="card-body">
+            <span class="card-tag">ستريت وير</span>
+            <h3 class="card-title">Jobedu</h3>
+            <p class="card-desc">إحدى أقدم علامات الستريت وير الأردنية، تُصمم هوديات وتيشيرتات بوحي من الفكاهة المحلية
+              والعربية وثقافة الشارع.</p>
+            <div class="card-buttons">
+              <a href="https://www.instagram.com/jobedu" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+              <a href="https://www.jobedu.com" target="_blank" class="btn-sm btn-shop">تسوّق الآن</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img ep-mlabbas" style="font-size:2rem; color:#C9A84C;">ملبّس</div>
+          <div class="card-body">
+            <span class="card-tag">كاجوال عربي</span>
+            <h3 class="card-title">Mlabbas</h3>
+            <p class="card-desc">هوديات وتيشيرتات بخط عربي وتصاميم مستوحاة من الكوفية والبتراء والثقافة المحلية. يوفر
+              أيضاً أكواب وحقائب وإكسسوارات.</p>
+            <div class="card-buttons">
+              <a href="https://www.instagram.com/mlabbas" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+              <a href="https://www.mlabbas.com" target="_blank" class="btn-sm btn-shop">تسوّق الآن</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img ep-jordan-river"
+            style="font-size:1.6rem; color:#2A6A8A; text-align:center; padding:1rem;">Jordan River Designs</div>
+          <div class="card-body">
+            <span class="card-tag">حرف يدوية</span>
+            <h3 class="card-title">Jordan River Designs</h3>
+            <p class="card-desc">منصة لمنتجات مصنوعة يدوياً تدعم النساء الحرفيات في الأردن. تشمل التطريز، السجاد،
+              الهدايا، وإكسسوارات المنزل.</p>
+            <div class="card-buttons">
+              <a href="https://maps.google.com/?q=Jordan+River+Designs+Amman" target="_blank" class="btn-sm btn-map">📍
+                الخريطة</a>
+              <a href="https://www.instagram.com/jordanriverdesigns" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+              <a href="https://www.jordanriverdesigns.com" target="_blank" class="btn-sm btn-shop">استكشف</a>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img ep-sep" style="font-size:2rem; color:#8A7060;">SEP</div>
+          <div class="card-body">
+            <span class="card-tag">فاشن فاخر</span>
+            <h3 class="card-title">SEP Jordan</h3>
+            <p class="card-desc">ماركة عصرية فاخرة تدمج التطريز اليدوي الشرقي مع الأسلوب المعاصر، وتدعم فنانات التطريز
+              الأردنيات.</p>
+            <div class="card-buttons">
+              <a href="https://www.instagram.com/septhebrand" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+              <a href="https://www.septhebrand.com" target="_blank" class="btn-sm btn-shop">استكشف</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOURISM -->
+  <div class="section-full" id="tourism" style="background:var(--cream);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label">سياحة</span>
+        <h2 class="section-title">وكالات سياحية</h2>
+        <div class="divider"></div>
+        <p class="section-desc">أفضل الوكالات السياحية لاستكشاف جمال الأردن من البتراء إلى العقبة</p>
+      </div>
+      <div class="cards-grid">
+        <div class="agency-card">
+          <h3>مواكب للسياحة</h3>
+          <span class="agency-best">مثالية للبحر الميت والعقبة</span>
+          <div class="agency-info">
+            <span>📞 +962 6 581 4545</span>
+            <span>📱 +962 79 130 0194</span>
+            <span>📍 السويفية، الخالدة، الحدائق، جبل الحسين</span>
+          </div>
+          <div class="card-buttons">
+            <a href="https://maps.google.com/?q=Mawakeb+Travel+Amman" target="_blank" class="btn-sm btn-map">📍
+              الخريطة</a>
+            <a href="https://www.instagram.com/mawakebholidays" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            <a href="https://www.mawakebholidays.com" target="_blank" class="btn-sm btn-web">الموقع الرسمي</a>
+          </div>
+        </div>
+        <div class="agency-card">
+          <h3>JETT للنقل السياحي</h3>
+          <span class="agency-best">رحلات يومية بأسعار مناسبة</span>
+          <div class="agency-info">
+            <span>📞 +962 6 566 4141</span>
+            <span>📱 +962 79 790 0333</span>
+            <span>📍 الدوار السابع، عبدالي</span>
+          </div>
+          <div class="card-buttons">
+            <a href="https://maps.google.com/?q=JETT+Transport+Amman" target="_blank" class="btn-sm btn-map">📍
+              الخريطة</a>
+            <a href="https://www.instagram.com/jetttransportation" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            <a href="https://www.jett.com.jo" target="_blank" class="btn-sm btn-web">الموقع الرسمي</a>
+          </div>
+        </div>
+        <div class="agency-card">
+          <h3>Alliance DMC</h3>
+          <span class="agency-best">رحلات جماعية للمثلث الذهبي</span>
+          <div class="agency-info">
+            <span>📞 +962 6 534 9944</span>
+            <span>📱 +962 79 920 7994</span>
+            <span>📍 Amman Gate، الدوار السابع</span>
+          </div>
+          <div class="card-buttons">
+            <a href="https://maps.google.com/?q=Alliance+Travel+Amman+7th+Circle" target="_blank"
+              class="btn-sm btn-map">📍 الخريطة</a>
+            <a href="https://www.instagram.com/alliance.dmc" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            <a href="https://www.alliancedmc.com" target="_blank" class="btn-sm btn-web">الموقع الرسمي</a>
+          </div>
+        </div>
+        <div class="agency-card">
+          <h3>شهرزاد للسياحة</h3>
+          <span class="agency-best">جولات خاصة وفاخرة</span>
+          <div class="agency-info">
+            <span>📞 +962 6 565 8150</span>
+            <span>📱 +962 79 501 5600</span>
+            <span>📍 شارع يوسف بن تاشفين ٨٨، عبدالي</span>
+          </div>
+          <div class="card-buttons">
+            <a href="https://maps.google.com/?q=Sherazade+Travel+Amman" target="_blank" class="btn-sm btn-map">📍
+              الخريطة</a>
+            <a href="https://www.instagram.com/sherazade_jordan" target="_blank" class="btn-sm btn-ig">إنستغرام</a>
+            <a href="https://www.sherazadetravel.com" target="_blank" class="btn-sm btn-web">الموقع الرسمي</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICES TABLE -->
+      <div style="margin-top:4rem;">
+        <div class="section-header">
+          <span class="section-label">التكاليف</span>
+          <h2 class="section-title" style="font-size:1.8rem;">برامج سياحية داخل الأردن</h2>
+          <div class="divider"></div>
+          <p class="section-desc" style="font-size:0.85rem; color:var(--text-light);">الأسعار تقريبية وقد تختلف حسب
+            الوكالة والموسم والباقة</p>
+        </div>
+        <div style="background:var(--jordan-black); border-radius:8px; overflow:hidden;">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>الوجهة</th>
+                <th>نوع الرحلة</th>
+                <th>السعر (دينار)</th>
+                <th>السعر (دولار)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>البحر الميت</td>
+                <td>رحلة يومية شاملة دخول المنتجع</td>
+                <td>15–25 JOD</td>
+                <td>~21–35 USD</td>
+              </tr>
+              <tr>
+                <td>البتراء ووادي رم</td>
+                <td>يومان / ليلة واحدة</td>
+                <td>~156–177 JOD</td>
+                <td>220–249 USD</td>
+              </tr>
+              <tr>
+                <td>عجلون وجرش</td>
+                <td>جولة يوم كامل</td>
+                <td>5–15 JOD</td>
+                <td>~7–21 USD</td>
+              </tr>
+              <tr>
+                <td>جولة عمان</td>
+                <td>نصف يوم / مسائية</td>
+                <td>5 JOD</td>
+                <td>~7 USD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section-full section-dark" id="about">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label" style="color:rgba(201,168,76,0.6)">من نحن</span>
+        <h2 class="section-title" data-key="aboutTitle">عن تراثي</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="about-team-image">
+        <img
+          src="images/img_30_0c1d70a9.jpg"http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect fill="%23ddd" width="400" height="300"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="16" fill="%23999"%3EImage Loading...%3C/text%3E%3C/svg%3E"
+          alt="فريق تراثي بثياب أردنية تراثية">
+        <h3 class="team-statement" data-key="teamStatement">
+          من الجيل الجديد… نحافظ على تراث الأردن ونقدّمه بروح عصرية...
+        </h3>
+      </div>
+      <div style="max-width:700px; margin:0 auto; text-align:center;">
+        <p style="font-size:1.1rem; color:rgba(255,255,255,0.85); line-height:2; margin-bottom:2rem;"
+          data-key="aboutText">
+          تراثي هو مشروع ثقافي حضاري مقدم من الجيل الجديد لأبنائه، يهدف للحفاظ على جذور الأردن وتاريخها العريق بأسلوب
+          حضاري مواكب لعصرنا الحالي، يتناسب مع أفكار هذا الجيل والذي يليه، ويساهم في نشر ثقافة الأردن محليًا وعالميًا.
+        </p>
+        <div
+          style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:1rem; margin-top:2rem;">
+          <div
+            style="background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); border-radius:8px; padding:1.5rem; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">🏛️</div>
+            <p style="color:var(--gold); font-size:0.85rem; font-weight:700;">نقدّم الأماكن</p>
+          </div>
+          <div
+            style="background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); border-radius:8px; padding:1.5rem; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">🍚</div>
+            <p style="color:var(--gold); font-size:0.85rem; font-weight:700;">نحيي الأكلات</p>
+          </div>
+          <div
+            style="background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); border-radius:8px; padding:1.5rem; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">👗</div>
+            <p style="color:var(--gold); font-size:0.85rem; font-weight:700;">نعرض الأزياء</p>
+          </div>
+          <div
+            style="background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.2); border-radius:8px; padding:1.5rem; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:0.5rem;">🛍️</div>
+            <p style="color:var(--gold); font-size:0.85rem; font-weight:700;">ندعم المحلي</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section-full" id="contact" style="background:var(--cream);">
+    <div class="inner">
+      <div class="section-header">
+        <span class="section-label">تواصل</span>
+        <h2 class="section-title">تواصل معنا</h2>
+        <div class="divider"></div>
+        <p class="section-desc">عندك اقتراح لمكان، وصفة، متجر، أو فكرة تراثية؟ تواصل معنا وساعدنا نكبر تراثي.</p>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>الاسم</label>
+          <input type="text" placeholder="اكتب اسمك هنا...">
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="بريدك الإلكتروني...">
+        </div>
+        <div class="form-group">
+          <label>الرسالة</label>
+          <textarea placeholder="اكتب اقتراحك أو رسالتك هنا..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="handleSubmit()" style="width:100%; font-size:1rem; padding:1rem;">إرسال
+          الرسالة</button>
+        <div id="form-msg"
+          style="display:none; margin-top:1rem; text-align:center; color:var(--jordan-green); font-weight:700; padding:1rem; background:rgba(0,122,61,0.1); border-radius:4px;">
+          شكراً لتواصلك! سنرد عليك قريباً ✓
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- RECIPE POPUP -->
+  <div class="recipe-modal" id="recipeModal" aria-hidden="true">
+    <div class="recipe-modal-card" role="dialog" aria-modal="true" aria-labelledby="recipeTitle">
+      <div class="recipe-modal-header">
+        <h3 id="recipeTitle">الوصفة</h3>
+        <button class="recipe-close" onclick="closeRecipe()" aria-label="إغلاق">×</button>
+      </div>
+      <div class="recipe-modal-body" id="recipeContent"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">تراثي</div>
+    <p style="color:rgba(255,255,255,0.6); margin-bottom:1rem;">منصة الثقافة والتراث الأردني</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:1rem;">
+      <a href="#places" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">الأماكن</a>
+      <a href="#food" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">الأكلات</a>
+      <a href="#cart-section" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">السلة</a>
+      <a href="#fashion" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">الأزياء</a>
+      <a href="#shopping" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">تسوّق</a>
+      <a href="#tourism" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">السياحة</a>
+      <a href="#about" style="color:var(--gold); font-size:0.82rem; text-decoration:none;">عن تراثي</a>
+    </div>
+    <p>صُنع بـ ❤️ للحفاظ على التراث الأردني | تراثي © 2025</p>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id) || document.querySelector(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const offset = 64;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    function handleSubmit() {
+      const msg = document.getElementById('form-msg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 5000);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+
+
+    const recipes = {
+      mansaf: {
+        title: 'وصفة المنسف', time: 'ساعتان ونصف', difficulty: 'صعب',
+        ingredients: ['لحم غنم أو دجاج', 'أرز', 'جميد أو لبن مطبوخ', 'خبز شراك', 'لوز وصنوبر', 'بهارات وملح'],
+        steps: ['اسلقي اللحم مع البهارات حتى ينضج.', 'حضّري الجميد أو اللبن واغليه بهدوء.', 'اطبخي الأرز حتى يصبح مفلفلًا.', 'افردي خبز الشراك ثم الأرز واللحم.', 'اسكبي الجميد وزيّني بالمكسرات.']
+      },
+      majallaleh: {
+        title: 'وصفة المجللة', time: 'ساعة', difficulty: 'متوسط',
+        ingredients: ['خبز شراك أو خبز بلدي', 'لبن مطبوخ أو جميد', 'سمن بلدي أو زيت زيتون', 'بصل مقلي', 'لحم أو دجاج حسب الرغبة', 'مكسرات للتزيين'],
+        steps: ['قطعي الخبز إلى قطع متوسطة وضعيه في طبق التقديم.', 'حضّري اللبن المطبوخ أو الجميد واتركيه يغلي بهدوء.', 'اسكبي اللبن فوق الخبز حتى يتشرب النكهة.', 'أضيفي اللحم أو الدجاج إن رغبتِ.', 'زيّني بالبصل المقلي والسمن البلدي والمكسرات.']
+      },
+      makmoura: {
+        title: 'وصفة المكمورة', time: '٣ ساعات', difficulty: 'صعب',
+        ingredients: ['عجين مكوّن من طحين وماء وزيت زيتون', 'دجاج أو لحم', 'بصل كثير', 'زيت زيتون', 'سماق وبهارات', 'ملح وفلفل'],
+        steps: ['حضّري العجين واتركيه يرتاح.', 'اطبخي البصل بزيت الزيتون والبهارات.', 'افردي طبقات العجين وضعي بينها البصل والدجاج.', 'أغلقي الطبقات جيدًا.', 'اخبزيها على حرارة هادئة حتى تنضج وتتحمر.']
+      },
+      rashoof: {
+        title: 'وصفة الرشوف', time: 'ساعة وربع', difficulty: 'متوسط',
+        ingredients: ['عدس', 'برغل أو جريشة', 'جميد أو لبن', 'بصل', 'زيت زيتون', 'بهارات وملح'],
+        steps: ['اسلقي العدس والبرغل حتى يطرى.', 'أضيفي الجميد أو اللبن وحركي بهدوء.', 'اقلي البصل بزيت الزيتون حتى يصبح ذهبيًا.', 'اخلطي البصل مع الشوربة.', 'قدميه ساخنًا مع خبز أو مخللات.']
+      },
+      haytali: {
+        title: 'وصفة الهيطلية', time: '٣٥ دقيقة + تبريد', difficulty: 'سهل',
+        ingredients: ['حليب', 'نشا', 'سكر', 'ماء ورد أو ماء زهر', 'قطر بارد', 'بوظة عربية أو فستق للتقديم'],
+        steps: ['اخلطي الحليب مع النشا والسكر على البارد.', 'ارفعي الخليط على نار هادئة مع التحريك المستمر.', 'أضيفي ماء الورد عندما يثخن القوام.', 'اسكبيها في أطباق واتركيها تبرد.', 'قدميها مع القطر والبوظة أو الفستق.']
+      },
+      maaniHarissa: {
+        title: 'وصفة الهريسة المعانية', time: 'ساعة وربع', difficulty: 'متوسط',
+        ingredients: ['سميد خشن', 'سمن بلدي أو زبدة', 'لبن أو حليب', 'سكر', 'قطر', 'لوز أو فستق للتزيين'],
+        steps: ['اخلطي السميد مع السمن حتى يتشربه جيدًا.', 'أضيفي اللبن والسكر وحركي حتى يتماسك الخليط.', 'افردي الخليط في صينية مدهونة.', 'زيّني باللوز أو الفستق.', 'اخبزيها حتى تتحمر ثم اسكبي القطر وهي ساخنة.']
+      }
+    };
+
+    function openRecipe(key) {
+      const recipe = recipes[key];
+      if (!recipe) return;
+      document.getElementById('recipeTitle').textContent = recipe.title;
+      document.getElementById('recipeContent').innerHTML = `
+    <p><strong>الوقت:</strong> ${recipe.time} &nbsp; | &nbsp; <strong>الصعوبة:</strong> ${recipe.difficulty}</p>
+    <h4>المكونات</h4>
+    <ul>${recipe.ingredients.map(item => `<li>${item}</li>`).join('')}</ul>
+    <h4>طريقة التحضير</h4>
+    <ol>${recipe.steps.map(step => `<li>${step}</li>`).join('')}</ol>
+  `;
+      const modal = document.getElementById('recipeModal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeRecipe() {
+      const modal = document.getElementById('recipeModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.recipe-open-btn').forEach(btn => {
+      btn.addEventListener('click', () => openRecipe(btn.dataset.recipe));
+    });
+
+    document.getElementById('recipeModal')?.addEventListener('click', e => {
+      if (e.target.id === 'recipeModal') closeRecipe();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeRecipe();
+    });
+
+    // يظهر بديل مرتب بدل علامة الصورة المكسورة إذا كان اسم/مكان الصورة غير صحيح
+    function setupImageFallbacks() {
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+          const fallback = document.createElement('div');
+          fallback.className = 'image-fallback';
+          fallback.textContent = img.alt || 'صورة تراثية';
+          img.replaceWith(fallback);
+        }, { once: true });
+      });
+    }
+    setupImageFallbacks();
+
+    // تمييز رابط القسم الحالي في الشريط
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+    const sectionsForNav = [...navAnchors].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sectionsForNav.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 110) current = '#' + sec.id;
+      });
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
+    });
+
+
+
+    const dishCatalog = {
+      mansaf: { name: 'المنسف', price: 6.50 },
+      rashoof: { name: 'الرشوف', price: 3.50 },
+      makmoura: { name: 'المكمورة', price: 5.00 },
+      majallaleh: { name: 'المجللة', price: 4.25 },
+      haytali: { name: 'الهيطلية', price: 2.25 },
+      maaniHarissa: { name: 'الهريسة المعانية', price: 3.00 },
+      hummus: { name: 'حمص وفلافل وفول', price: 2.00 }
+    };
+    let cart = [];
+
+    function addToCart(key) {
+      const dish = dishCatalog[key];
+      if (!dish) return;
+      const existing = cart.find(item => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, qty: 1 });
+      renderCart();
+      scrollToSection('cart-section');
+    }
+
+    function changeQty(key, change) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += change;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const cartCount = document.getElementById('cartCount');
+      if (!cartItems || !cartTotal || !cartCount) return;
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + dishCatalog[item.key].price * item.qty, 0);
+      cartCount.textContent = totalQty;
+      cartTotal.textContent = total.toFixed(2) + ' JOD';
+      if (!cart.length) {
+        cartItems.innerHTML = '<p class="empty-cart">السلة فارغة حاليًا. اضغطي على زر “اطلب هذه الأكلة الآن” من قسم الأكلات.</p>';
+        return;
+      }
+      cartItems.innerHTML = cart.map(item => {
+        const dish = dishCatalog[item.key];
+        return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${dish.name}</strong>
+          <small>${dish.price.toFixed(2)} JOD للطلب الواحد</small>
+        </div>
+        <div class="qty-controls">
+          <button onclick="changeQty('${item.key}', -1)">−</button>
+          <strong>${item.qty}</strong>
+          <button onclick="changeQty('${item.key}', 1)">+</button>
+        </div>
+      </div>
+    `;
+      }).join('');
+    }
+
+    function checkoutOrder() {
+      const msg = document.getElementById('orderMsg');
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const address = document.getElementById('customerAddress').value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked')?.value || 'cash';
+      if (!cart.length) {
+        msg.className = 'order-msg error';
+        msg.style.display = 'block';
+        msg.textContent = 'السلة فارغة، اختاري أكلة أولًا.';
+        return;
+      }
+      if (!name || !phone || !address) {
+        msg.className = 'order-msg error';
+        msg.style.display = 'block';
+        msg.textContent = 'املئي الاسم ورقم الهاتف والعنوان قبل تأكيد الطلب.';
+        return;
+      }
+      msg.className = 'order-msg';
+      msg.style.display = 'block';
+      msg.innerHTML = `تم تأكيد الطلب بنجاح! طريقة الدفع: ${payment === 'visa' ? 'فيزا' : 'عند الاستلام'}<br>شكرًا لدعمك للمشاريع المنزلية والسيدات المنتجِات في المجتمع المحلي.`;
+      cart = [];
+      renderCart();
+    }
+
+    document.querySelectorAll('.order-btn').forEach(btn => {
+      btn.addEventListener('click', () => addToCart(btn.dataset.dish));
+    });
+
+    document.querySelectorAll('input[name="payment"]').forEach(input => {
+      input.addEventListener('change', () => {
+        document.getElementById('visaFields')?.classList.toggle('show', input.value === 'visa' && input.checked);
+      });
+    });
+
+.team - statement {
+      margin - top: 1.4rem;
+      font - family: 'Amiri', serif;
+      font - size: clamp(1.8rem, 4vw, 3rem);
+      color: var (--gold);
+      text - align: center;
+      line - height: 1.4;
+      font - weight: 700;
+      text - shadow: 0 4px 18px rgba(201, 168, 76, 0.25);
+    }
+
+.team - statement::after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 3px;
+      background: linear - gradient(90deg, var(--jordan - red), var(--gold), var(--jordan - green));
+      margin: 1rem auto 0;
+      border - radius: 999px;
+    }
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'ar',
+        includedLanguages: 'ar,en,de,fr,it',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    function openTranslateHint(event) {
+      event.preventDefault();
+      alert('من الشريط العلوي اختاري زر الترجمة 🌐 ثم اللغة: English / Deutsch / Français / Italiano.');
+    }
+
+    function toggleSong() {
+      const audio = document.getElementById('jordanSong');
+      const btn = document.getElementById('songBtn');
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().then(() => { btn.textContent = 'إيقاف الأغنية ♫'; }).catch(() => {
+          alert('المتصفح منع التشغيل التلقائي. اضغطي الزر مرة ثانية بعد وضع ملف الأغنية داخل مجلد audio.');
+        });
+      } else {
+        audio.pause();
+        btn.textContent = 'تشغيل الأغنية ♫';
+      }
+    }
+
+    function startJordanSongAutomatically() {
+      const audio = document.getElementById('jordanSong');
+      const btn = document.getElementById('songBtn');
+      if (!audio || !btn) return;
+      audio.volume = 0.45;
+      audio.play().then(() => {
+        btn.textContent = 'إيقاف الأغنية ♫';
+      }).catch(() => {
+        btn.textContent = 'تشغيل الأغنية ♫';
+        const startAfterClick = () => {
+          audio.play().then(() => { btn.textContent = 'إيقاف الأغنية ♫'; }).catch(() => { });
+          document.removeEventListener('click', startAfterClick);
+          document.removeEventListener('touchstart', startAfterClick);
+          document.removeEventListener('keydown', startAfterClick);
+        };
+        document.addEventListener('click', startAfterClick, { once: true });
+        document.addEventListener('touchstart', startAfterClick, { once: true });
+        document.addEventListener('keydown', startAfterClick, { once: true });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', startJordanSongAutomatically);
+    window.addEventListener('load', startJordanSongAutomatically);
+    window.addEventListener('pageshow', startJordanSongAutomatically);
+
+    renderCart();
+
+    document.querySelectorAll('.card, .agency-card, .recipe-card, .explore-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+  <script>
+    const translations = {
+      ar: {
+        siteTitle: "تراثي",
+        heroBadge: "JORDAN · الأردن · ١٩٤٦",
+        heroSubtitle: "منصة عصرية لاكتشاف التراث الأردني بطريقة حديثة، تجمع بين الأماكن، الأكلات، الأزياء، الوصفات، والتسوق، في مكان واحد.",
+        heroTagline: "نحافظ على أصالة التراث الأردني ونقدّمه للعالم بأسلوب مودرن، سهل، وممتع.",
+        exploreBtn: "استكشف التراث",
+        startJourneyBtn: "ابدأ الرحلة",
+        shopBtn: "تسوّق من الأردن",
+
+        navHome: "الرئيسية",
+        navPlaces: "الأماكن",
+        navRestaurants: "مطاعم",
+        navFood: "الأكلات",
+        navCart: "السلة",
+        navFashion: "الأزياء",
+        navRecipes: "وصفات",
+        navExplore: "استكشف",
+        navShopping: "تسوّق",
+        navTourism: "سياحة",
+        navAbout: "عن تراثي",
+        navContact: "تواصل",
+
+        whyLabel: "السبب",
+        whyTitle: "لماذا اخترنا هذا الموضوع؟",
+        whyText: "مشروعنا هو منصة عصرية تهدف إلى إحياء التراث الأردني بأسلوب جديد، جميل، وقريب من الجيل الجديد. يجمع المشروع بين الأصالة والحداثة من خلال عرض الأكلات الشعبية، الأماكن التراثية، الأزياء الأردنية، الحرف اليدوية، والقصص الثقافية بطريقة ممتعة وسهلة التصفح. اخترنا هذا الموضوع لأن التراث الأردني ليس مجرد ماضٍ قديم، بل هو هوية، جمال، وذاكرة نعتز بها. لذلك أردنا تقديمه بروح شبابية، بتصميم فني جذاب وصور تعبّر عن دفء الأردن وتاريخه، ليشعر الزائر أن التراث ما زال حيًّا ويمكن أن يكون جزءًا من حياتنا اليوم.",
+
+        placesLabel: "السياحة",
+        placesTitle: "الأماكن التراثية",
+        placesDesc: "اكتشف أجمل الأماكن التراثية والتاريخية في المملكة الأردنية الهاشمية",
+
+        restaurantsLabel: "أكلات",
+        restaurantsTitle: "أشهر المطاعم الأردنية",
+        restaurantsDesc: "اكتشف أيقونات الطعام الأردني الأصيل وتجارب الأكل التي لا تُنسى",
+
+        foodLabel: "أكلات تقليدية",
+        foodTitle: "الأكلات الأردنية",
+        foodDesc: "نكهات الجدة والذاكرة، أطباق تراثية تحكي قصة الأردن",
+
+        fashionLabel: "الأزياء",
+        fashionTitle: "الأزياء التراثية الأردنية",
+        fashionDesc: "ملابس تحكي هوية الأردن العريقة وتُعبر عن جمال الموروث الثقافي",
+
+        recipesLabel: "مودرن",
+        recipesTitle: "وصفات مودرن",
+        recipesDesc: "نكهات أردنية شامية بأسلوب عصري إبداعي يحافظ على الأصالة ويضيف لمسة الحداثة",
+
+        exploreLabel: "اكتشف",
+        exploreTitle: "استكشف تراثي",
+
+        shoppingLabel: "ماركات أردنية",
+        shoppingTitle: "تسوّق من الأردن",
+        shoppingDesc: "ماركات وبراندات أردنية تعكس الهوية وتحمل روح التراث في قالب عصري",
+
+        tourismLabel: "سياحة",
+        tourismTitle: "وكالات سياحية",
+        tourismDesc: "أفضل الوكالات السياحية لاستكشاف جمال الأردن من البتراء إلى العقبة",
+
+        aboutTitle: "عن تراثي",
+        aboutText: "تراثي هو مشروع ثقافي حضاري مقدم من الجيل الجديد لأبنائه، يهدف للحفاظ على جذور الأردن وتاريخها العريق بأسلوب حضاري مواكب لعصرنا الحالي، يتناسب مع أفكار هذا الجيل والذي يليه، ويساهم في نشر ثقافة الأردن محليًا وعالميًا.",
+        teamStatement: "من الجيل الجديد… نحافظ على تراث الأردن ونقدّمه بروح عصرية...",
+
+        contactTitle: "تواصل معنا",
+        contactDesc: "شاركنا رأيك أو اقتراحك لتطوير تجربة تراثي.",
+
+        orderBtn: "اطلب هذه الأكلة الآن",
+        recipeBtn: "عرض الوصفة",
+        mapBtn: "الخريطة",
+        websiteBtn: "الموقع الرسمي",
+        instagramBtn: "إنستغرام",
+        facebookBtn: "فيسبوك",
+        shopNowBtn: "تسوّق الآن"
+      },
+
+      en: {
+        siteTitle: "Torathy",
+        heroBadge: "JORDAN · Jordan · 1946",
+        heroSubtitle: "A modern platform for discovering Jordanian heritage through places, food, fashion, recipes, and shopping in one place.",
+        heroTagline: "We preserve the authenticity of Jordanian heritage and present it to the world in a modern, easy, and enjoyable way.",
+        exploreBtn: "Explore Heritage",
+        startJourneyBtn: "Start the Journey",
+        shopBtn: "Shop from Jordan",
+
+        navHome: "Home",
+        navPlaces: "Places",
+        navRestaurants: "Restaurants",
+        navFood: "Food",
+        navCart: "Cart",
+        navFashion: "Fashion",
+        navRecipes: "Recipes",
+        navExplore: "Explore",
+        navShopping: "Shop",
+        navTourism: "Tourism",
+        navAbout: "About Torathy",
+        navContact: "Contact",
+
+        whyLabel: "Reason",
+        whyTitle: "Why did we choose this topic?",
+        whyText: "Our project is a modern platform that aims to revive Jordanian heritage in a fresh, beautiful, and youth-friendly way. It connects authenticity with modernity by presenting traditional food, heritage places, Jordanian fashion, handmade crafts, and cultural stories in an enjoyable and easy-to-browse style. We chose this topic because Jordanian heritage is not just an old past; it is identity, beauty, and memory that we are proud of.",
+
+        placesLabel: "Tourism",
+        placesTitle: "Heritage Places",
+        placesDesc: "Discover the most beautiful heritage and historical places in the Hashemite Kingdom of Jordan.",
+
+        restaurantsLabel: "Food",
+        restaurantsTitle: "Famous Jordanian Restaurants",
+        restaurantsDesc: "Discover authentic Jordanian food icons and unforgettable local dining experiences.",
+
+        foodLabel: "Traditional Dishes",
+        foodTitle: "Jordanian Dishes",
+        foodDesc: "Flavors of memory and home, traditional dishes that tell the story of Jordan.",
+
+        fashionLabel: "Fashion",
+        fashionTitle: "Traditional Jordanian Fashion",
+        fashionDesc: "Clothing that reflects Jordan’s deep identity and the beauty of cultural heritage.",
+
+        recipesLabel: "Modern",
+        recipesTitle: "Modern Recipes",
+        recipesDesc: "Jordanian and Levantine flavors presented in a creative modern style that keeps their authenticity.",
+
+        exploreLabel: "Discover",
+        exploreTitle: "Explore Torathy",
+
+        shoppingLabel: "Jordanian Brands",
+        shoppingTitle: "Shop from Jordan",
+        shoppingDesc: "Jordanian brands that reflect identity and carry the spirit of heritage in a modern form.",
+
+        tourismLabel: "Tourism",
+        tourismTitle: "Tourism Agencies",
+        tourismDesc: "The best tourism agencies to explore Jordan from Petra to Aqaba.",
+
+        aboutTitle: "About Torathy",
+        aboutText: "Torathy is a cultural and civilizational project created by the new generation for future generations. It aims to preserve Jordan’s roots and rich history in a modern way that fits today’s world and the mindset of this generation and the next, while sharing Jordanian culture locally and globally.",
+        teamStatement: "From the new generation… we preserve Jordan’s heritage and present it with a modern spirit...",
+
+        contactTitle: "Contact Us",
+        contactDesc: "Share your opinion or suggestion to improve the Torathy experience.",
+
+        orderBtn: "Order this dish now",
+        recipeBtn: "View Recipe",
+        mapBtn: "Map",
+        websiteBtn: "Official Website",
+        instagramBtn: "Instagram",
+        facebookBtn: "Facebook",
+        shopNowBtn: "Shop Now"
+      },
+
+      fr: {
+        siteTitle: "Torathy",
+        heroBadge: "JORDANIE · Jordanie · 1946",
+        heroSubtitle: "Une plateforme moderne pour découvrir le patrimoine jordanien à travers les lieux, la cuisine, la mode, les recettes et le shopping.",
+        heroTagline: "Nous préservons l’authenticité du patrimoine jordanien et le présentons au monde d’une manière moderne, simple et agréable.",
+        exploreBtn: "Explorer le patrimoine",
+        startJourneyBtn: "Commencer le voyage",
+        shopBtn: "Acheter de Jordanie",
+
+        navHome: "Accueil",
+        navPlaces: "Lieux",
+        navRestaurants: "Restaurants",
+        navFood: "Cuisine",
+        navCart: "Panier",
+        navFashion: "Mode",
+        navRecipes: "Recettes",
+        navExplore: "Explorer",
+        navShopping: "Shopping",
+        navTourism: "Tourisme",
+        navAbout: "À propos",
+        navContact: "Contact",
+
+        whyLabel: "Raison",
+        whyTitle: "Pourquoi avons-nous choisi ce sujet ?",
+        whyText: "Notre projet est une plateforme moderne qui vise à faire revivre le patrimoine jordanien d’une manière belle, nouvelle et proche des jeunes. Il relie l’authenticité à la modernité à travers la cuisine traditionnelle, les lieux patrimoniaux, la mode jordanienne, l’artisanat et les histoires culturelles.",
+
+        placesLabel: "Tourisme",
+        placesTitle: "Lieux patrimoniaux",
+        placesDesc: "Découvrez les plus beaux lieux historiques et patrimoniaux de Jordanie.",
+
+        restaurantsLabel: "Cuisine",
+        restaurantsTitle: "Restaurants jordaniens célèbres",
+        restaurantsDesc: "Découvrez les icônes de la cuisine jordanienne authentique.",
+
+        foodLabel: "Plats traditionnels",
+        foodTitle: "Plats jordaniens",
+        foodDesc: "Des saveurs de mémoire et de maison, des plats qui racontent l’histoire de la Jordanie.",
+
+        fashionLabel: "Mode",
+        fashionTitle: "Mode traditionnelle jordanienne",
+        fashionDesc: "Des vêtements qui reflètent l’identité profonde de la Jordanie.",
+
+        recipesLabel: "Moderne",
+        recipesTitle: "Recettes modernes",
+        recipesDesc: "Des saveurs jordaniennes et levantines présentées avec une touche moderne.",
+
+        exploreLabel: "Découvrir",
+        exploreTitle: "Explorer Torathy",
+
+        shoppingLabel: "Marques jordaniennes",
+        shoppingTitle: "Acheter de Jordanie",
+        shoppingDesc: "Des marques jordaniennes qui reflètent l’identité et l’esprit du patrimoine.",
+
+        tourismLabel: "Tourisme",
+        tourismTitle: "Agences touristiques",
+        tourismDesc: "Les meilleures agences pour explorer la Jordanie de Pétra à Aqaba.",
+
+        aboutTitle: "À propos de Torathy",
+        aboutText: "Torathy est un projet culturel créé par la nouvelle génération pour les générations futures. Il vise à préserver les racines de la Jordanie et son histoire riche d’une manière moderne adaptée à notre époque.",
+        teamStatement: "De la nouvelle génération… nous préservons le patrimoine jordanien avec un esprit moderne...",
+
+        contactTitle: "Contactez-nous",
+        contactDesc: "Partagez votre avis ou suggestion pour améliorer l’expérience Torathy.",
+
+        orderBtn: "Commander ce plat",
+        recipeBtn: "Voir la recette",
+        mapBtn: "Carte",
+        websiteBtn: "Site officiel",
+        instagramBtn: "Instagram",
+        facebookBtn: "Facebook",
+        shopNowBtn: "Acheter"
+      },
+
+      de: {
+        siteTitle: "Torathy",
+        heroBadge: "JORDANIEN · Jordanien · 1946",
+        heroSubtitle: "Eine moderne Plattform, um jordanisches Erbe durch Orte, Essen, Mode, Rezepte und Shopping an einem Ort zu entdecken.",
+        heroTagline: "Wir bewahren die Echtheit des jordanischen Erbes und präsentieren es der Welt auf moderne, einfache und angenehme Weise.",
+        exploreBtn: "Erbe entdecken",
+        startJourneyBtn: "Reise beginnen",
+        shopBtn: "Aus Jordanien einkaufen",
+
+        navHome: "Startseite",
+        navPlaces: "Orte",
+        navRestaurants: "Restaurants",
+        navFood: "Essen",
+        navCart: "Warenkorb",
+        navFashion: "Mode",
+        navRecipes: "Rezepte",
+        navExplore: "Entdecken",
+        navShopping: "Shop",
+        navTourism: "Tourismus",
+        navAbout: "Über Torathy",
+        navContact: "Kontakt",
+
+        whyLabel: "Grund",
+        whyTitle: "Warum haben wir dieses Thema gewählt?",
+        whyText: "Unser Projekt ist eine moderne Plattform, die das jordanische Erbe auf eine neue, schöne und jugendnahe Weise wiederbeleben möchte. Es verbindet Authentizität mit Moderne durch traditionelle Speisen, historische Orte, jordanische Mode, Handwerk und kulturelle Geschichten.",
+
+        placesLabel: "Tourismus",
+        placesTitle: "Kulturerbestätten",
+        placesDesc: "Entdecke die schönsten historischen und kulturellen Orte Jordaniens.",
+
+        restaurantsLabel: "Essen",
+        restaurantsTitle: "Berühmte jordanische Restaurants",
+        restaurantsDesc: "Entdecke authentische jordanische Küche und unvergessliche lokale Geschmackserlebnisse.",
+
+        foodLabel: "Traditionelle Gerichte",
+        foodTitle: "Jordanische Gerichte",
+        foodDesc: "Geschmäcker von Erinnerung und Zuhause, traditionelle Gerichte, die Jordaniens Geschichte erzählen.",
+
+        fashionLabel: "Mode",
+        fashionTitle: "Traditionelle jordanische Mode",
+        fashionDesc: "Kleidung, die Jordaniens tiefe Identität und kulturelles Erbe widerspiegelt.",
+
+        recipesLabel: "Modern",
+        recipesTitle: "Moderne Rezepte",
+        recipesDesc: "Jordanische und levantinische Aromen in einem kreativen modernen Stil.",
+
+        exploreLabel: "Entdecken",
+        exploreTitle: "Torathy entdecken",
+
+        shoppingLabel: "Jordanische Marken",
+        shoppingTitle: "Aus Jordanien einkaufen",
+        shoppingDesc: "Jordanische Marken, die Identität und Erbe in moderner Form tragen.",
+
+        tourismLabel: "Tourismus",
+        tourismTitle: "Tourismusagenturen",
+        tourismDesc: "Die besten Agenturen, um Jordanien von Petra bis Aqaba zu entdecken.",
+
+        aboutTitle: "Über Torathy",
+        aboutText: "Torathy ist ein kulturelles Projekt der neuen Generation für kommende Generationen. Es bewahrt Jordaniens Wurzeln und reiche Geschichte auf eine moderne Weise, die zu unserer heutigen Zeit passt.",
+        teamStatement: "Von der neuen Generation… wir bewahren Jordaniens Erbe mit modernem Geist...",
+
+        contactTitle: "Kontakt",
+        contactDesc: "Teile deine Meinung oder deinen Vorschlag, um Torathy zu verbessern.",
+
+        orderBtn: "Dieses Gericht bestellen",
+        recipeBtn: "Rezept ansehen",
+        mapBtn: "Karte",
+        websiteBtn: "Offizielle Website",
+        instagramBtn: "Instagram",
+        facebookBtn: "Facebook",
+        shopNowBtn: "Jetzt kaufen"
+      },
+
+      it: {
+        siteTitle: "Torathy",
+        heroBadge: "GIORDANIA · Giordania · 1946",
+        heroSubtitle: "Una piattaforma moderna per scoprire il patrimonio giordano attraverso luoghi, cibo, moda, ricette e shopping in un unico spazio.",
+        heroTagline: "Preserviamo l’autenticità del patrimonio giordano e lo presentiamo al mondo in modo moderno, semplice e piacevole.",
+        exploreBtn: "Esplora il patrimonio",
+        startJourneyBtn: "Inizia il viaggio",
+        shopBtn: "Acquista dalla Giordania",
+
+        navHome: "Home",
+        navPlaces: "Luoghi",
+        navRestaurants: "Ristoranti",
+        navFood: "Cibo",
+        navCart: "Carrello",
+        navFashion: "Moda",
+        navRecipes: "Ricette",
+        navExplore: "Esplora",
+        navShopping: "Shop",
+        navTourism: "Turismo",
+        navAbout: "Chi siamo",
+        navContact: "Contatto",
+
+        whyLabel: "Motivo",
+        whyTitle: "Perché abbiamo scelto questo tema?",
+        whyText: "Il nostro progetto è una piattaforma moderna che mira a far rivivere il patrimonio giordano in modo nuovo, bello e vicino ai giovani. Unisce autenticità e modernità attraverso cibo tradizionale, luoghi storici, moda giordana, artigianato e storie culturali.",
+
+        placesLabel: "Turismo",
+        placesTitle: "Luoghi del patrimonio",
+        placesDesc: "Scopri i luoghi storici e culturali più belli della Giordania.",
+
+        restaurantsLabel: "Cibo",
+        restaurantsTitle: "Ristoranti giordani famosi",
+        restaurantsDesc: "Scopri le icone della cucina giordana autentica.",
+
+        foodLabel: "Piatti tradizionali",
+        foodTitle: "Piatti giordani",
+        foodDesc: "Sapori di memoria e casa, piatti tradizionali che raccontano la storia della Giordania.",
+
+        fashionLabel: "Moda",
+        fashionTitle: "Moda tradizionale giordana",
+        fashionDesc: "Abiti che riflettono l’identità profonda della Giordania.",
+
+        recipesLabel: "Moderno",
+        recipesTitle: "Ricette moderne",
+        recipesDesc: "Sapori giordani e levantini presentati con uno stile moderno e creativo.",
+
+        exploreLabel: "Scopri",
+        exploreTitle: "Esplora Torathy",
+
+        shoppingLabel: "Marchi giordani",
+        shoppingTitle: "Acquista dalla Giordania",
+        shoppingDesc: "Marchi giordani che riflettono identità e patrimonio in forma moderna.",
+
+        tourismLabel: "Turismo",
+        tourismTitle: "Agenzie turistiche",
+        tourismDesc: "Le migliori agenzie per scoprire la Giordania da Petra ad Aqaba.",
+
+        aboutTitle: "Chi siamo",
+        aboutText: "Torathy è un progetto culturale creato dalla nuova generazione per le generazioni future. Mira a preservare le radici della Giordania e la sua ricca storia in uno stile moderno adatto al nostro tempo.",
+        teamStatement: "Dalla nuova generazione… preserviamo il patrimonio giordano con uno spirito moderno...",
+
+        contactTitle: "Contattaci",
+        contactDesc: "Condividi la tua opinione o proposta per migliorare l’esperienza Torathy.",
+
+        orderBtn: "Ordina questo piatto",
+        recipeBtn: "Vedi ricetta",
+        mapBtn: "Mappa",
+        websiteBtn: "Sito ufficiale",
+        instagramBtn: "Instagram",
+        facebookBtn: "Facebook",
+        shopNowBtn: "Acquista ora"
+      }
+    };
+
+    function changeLanguage(lang) {
+      document.querySelectorAll("[data-key]").forEach(element => {
+        const key = element.getAttribute("data-key");
+
+        if (translations[lang] && translations[lang][key]) {
+          element.textContent = translations[lang][key];
+        }
+      });
+
+      if (lang === "ar") {
+        document.documentElement.dir = "rtl";
+        document.documentElement.lang = "ar";
+        document.body.style.direction = "rtl";
+      } else {
+        document.documentElement.dir = "ltr";
+        document.documentElement.lang = lang;
+        document.body.style.direction = "ltr";
+      }
+
+      localStorage.setItem("selectedLanguage", lang);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedLanguage = localStorage.getItem("selectedLanguage") || "ar";
+      const selector = document.getElementById("languageSelect");
+
+      if (selector) {
+        selector.value = savedLanguage;
+      }
+
+      changeLanguage(savedLanguage);
+    });
+  </script>
+</body>
+
+</html>
